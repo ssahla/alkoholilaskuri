@@ -160,9 +160,13 @@ function updateTodayButton() {
 }
 
 function render() {
+        
+    const b = balance();
+    
     document.getElementById("balance").textContent =
-        balance().toFixed(1);
-
+        b >= 0
+            ? b.toFixed(1)
+            : `${(-b * 2).toFixed(0)} sober days ahead`;
     updateTodayButton();
 
     const history = document.getElementById("history");
