@@ -151,10 +151,10 @@ function updateTodayButton() {
     const btn = document.getElementById("todayButton");
 
     if (drinkingDays[today]) {
-        btn.textContent = "I had a beer ✓ (tap to undo)";
+        btn.textContent = "Actually, I didn't have any beer today";
         btn.classList.add("active");
     } else {
-        btn.textContent = "I had a beer";
+        btn.textContent = "I had a beer today";
         btn.classList.remove("active");
     }
 }
