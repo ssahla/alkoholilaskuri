@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Alcohol Balance</title>
+<title>Beer Balance</title>
 
 <style>
 body {
@@ -83,12 +83,12 @@ button {
 
 <div class="card">
     <div class="balance" id="balance">0</div>
-    <div class="subtitle">Alcohol days available</div>
+    <div class="subtitle">Beer days available</div>
 </div>
 
 <div class="card">
     <button id="todayButton" class="today-btn">
-        I drank today
+        I had a beer
     </button>
 </div>
 
@@ -151,10 +151,10 @@ function updateTodayButton() {
     const btn = document.getElementById("todayButton");
 
     if (drinkingDays[today]) {
-        btn.textContent = "Drank today ✓ (tap to undo)";
+        btn.textContent = "Had a beer ✓ (tap to undo)";
         btn.classList.add("active");
     } else {
-        btn.textContent = "I drank today";
+        btn.textContent = "Had a beer";
         btn.classList.remove("active");
     }
 }
@@ -186,7 +186,7 @@ function render() {
         const btn = document.createElement("button");
 
         if (drinkingDays[key]) {
-            btn.textContent = "Drank";
+            btn.textContent = "Had some";
             btn.className = "toggle drank";
         } else {
             btn.textContent = "Dry";
