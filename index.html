@@ -117,6 +117,15 @@ function dateString(date) {
     return `${y}-${m}-${d}`;
 }
 
+function startOfDay(date) {
+    return new Date(
+        date.getFullYear(),
+        date.getMonth(),
+        date.getDate()
+    );
+}
+
+
 function datesBetween(start, end) {
     const result = [];
     const d = new Date(start);
@@ -130,8 +139,10 @@ function datesBetween(start, end) {
 }
 
 function balance() {
-    const start = new Date(START_DATE);
-    const today = new Date();
+    const start = startOfDay(new Date(START_DATE));
+    const today = startOfDay(new Date());
+
+
 
     let total = 0;
 
@@ -192,8 +203,8 @@ function render() {
     const history = document.getElementById("history");
     history.innerHTML = "";
 
-    const start = new Date(START_DATE);
-    const today = new Date();
+    const start = startOfDay(new Date(START_DATE));
+    const today = startOfDay(new Date());
 
     const days = datesBetween(start, today).reverse();
 
