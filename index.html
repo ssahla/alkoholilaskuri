@@ -83,7 +83,8 @@ button {
 
 <div class="card">
     <div class="balance" id="balance">0</div>
-    <div class="subtitle" id="subtitle">beer days available</div></div>    
+    <div class="subtitle" id="subtitle">beer days available</div>
+</div>    
 
 <div class="card">
     <button id="todayButton" class="today-btn">
@@ -159,18 +160,27 @@ function updateTodayButton() {
 }
 
 function render() {
-        
-    const b = balance();
-    
-    if (b >= 0) {
-        document.getElementById("balance").textContent = b.toFixed(1);
+
+const b = balance();
+
+    if (b >= 1) {
+        document.getElementById("balance").textContent =
+            Math.floor(b);
         document.getElementById("subtitle").textContent =
-            "beer days available";
+            days === 1 ? "beer day available" : "beer days available";
+    } else if (b === 0.5) {
+        document.getElementById("balance").textContent = "🍺";
+        document.getElementById("subtitle").textContent =
+            "Earned beer tomorrow!";
+    } else if (b === 0) {
+        document.getElementById("balance").textContent = "✓";
+        document.getElementById("subtitle").textContent =
+            "You're even!";
     } else {
         document.getElementById("balance").textContent =
             (-b * 2).toFixed(0);
         document.getElementById("subtitle").textContent =
-            "sober days ahead";
+            days === 1 ? "sober day ahead" : "sober days ahead";
     }
     updateTodayButton();
 
