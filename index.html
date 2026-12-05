@@ -1,247 +1,230 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-  <meta http-equiv="Content-Style-Type" content="text/css">
-  <title></title>
-  <meta name="Generator" content="Cocoa HTML Writer">
-  <meta name="CocoaVersion" content="2685.7">
-  <style type="text/css">
-    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Times; -webkit-text-stroke: #000000}
-    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Times; -webkit-text-stroke: #000000; min-height: 14.0px}
-    span.s1 {font-kerning: none}
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alcohol Balance</title>
+
+<style>
+body {
+    font-family: system-ui, sans-serif;
+    max-width: 700px;
+    margin: auto;
+    padding: 20px;
+    background: #f7f7f7;
+}
+
+.card {
+    background: white;
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 16px;
+    box-shadow: 0 2px 8px rgba(0,0,0,.08);
+}
+
+.balance {
+    font-size: 4rem;
+    font-weight: bold;
+    text-align: center;
+}
+
+.subtitle {
+    text-align: center;
+    color: #666;
+}
+
+button {
+    padding: 14px;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    cursor: pointer;
+}
+
+.today-btn {
+    width: 100%;
+    background: #cc3333;
+    color: white;
+    font-weight: bold;
+}
+
+.today-btn.active {
+    background: #2e7d32;
+}
+
+.day-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 0;
+    border-bottom: 1px solid #eee;
+}
+
+.day-row:last-child {
+    border-bottom: none;
+}
+
+.toggle {
+    padding: 6px 12px;
+}
+
+.drank {
+    background: #cc3333;
+    color: white;
+}
+
+.dry {
+    background: #2e7d32;
+    color: white;
+}
+</style>
 </head>
 <body>
-<p class="p1"><span class="s1">&lt;!DOCTYPE html&gt;</span></p>
-<p class="p1"><span class="s1">&lt;html lang="en"&gt;</span></p>
-<p class="p1"><span class="s1">&lt;head&gt;</span></p>
-<p class="p1"><span class="s1">&lt;meta charset="utf-8"&gt;</span></p>
-<p class="p1"><span class="s1">&lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;</span></p>
-<p class="p1"><span class="s1">&lt;title&gt;Raitistelulaskuri&lt;/title&gt;</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">&lt;style&gt;</span></p>
-<p class="p1"><span class="s1">body {</span></p>
-<p class="p1"><span class="s1">    font-family: system-ui, sans-serif;</span></p>
-<p class="p1"><span class="s1">    max-width: 700px;</span></p>
-<p class="p1"><span class="s1">    margin: auto;</span></p>
-<p class="p1"><span class="s1">    padding: 20px;</span></p>
-<p class="p1"><span class="s1">    background: #f7f7f7;</span></p>
-<p class="p1"><span class="s1">}</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">.card {</span></p>
-<p class="p1"><span class="s1">    background: white;</span></p>
-<p class="p1"><span class="s1">    border-radius: 12px;</span></p>
-<p class="p1"><span class="s1">    padding: 20px;</span></p>
-<p class="p1"><span class="s1">    margin-bottom: 16px;</span></p>
-<p class="p1"><span class="s1">    box-shadow: 0 2px 8px rgba(0,0,0,.08);</span></p>
-<p class="p1"><span class="s1">}</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">.balance {</span></p>
-<p class="p1"><span class="s1">    font-size: 4rem;</span></p>
-<p class="p1"><span class="s1">    font-weight: bold;</span></p>
-<p class="p1"><span class="s1">    text-align: center;</span></p>
-<p class="p1"><span class="s1">}</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">.subtitle {</span></p>
-<p class="p1"><span class="s1">    text-align: center;</span></p>
-<p class="p1"><span class="s1">    color: #666;</span></p>
-<p class="p1"><span class="s1">}</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">button {</span></p>
-<p class="p1"><span class="s1">    padding: 14px;</span></p>
-<p class="p1"><span class="s1">    border: none;</span></p>
-<p class="p1"><span class="s1">    border-radius: 8px;</span></p>
-<p class="p1"><span class="s1">    font-size: 1rem;</span></p>
-<p class="p1"><span class="s1">    cursor: pointer;</span></p>
-<p class="p1"><span class="s1">}</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">.today-btn {</span></p>
-<p class="p1"><span class="s1">    width: 100%;</span></p>
-<p class="p1"><span class="s1">    background: #cc3333;</span></p>
-<p class="p1"><span class="s1">    color: white;</span></p>
-<p class="p1"><span class="s1">    font-weight: bold;</span></p>
-<p class="p1"><span class="s1">}</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">.today-btn.active {</span></p>
-<p class="p1"><span class="s1">    background: #2e7d32;</span></p>
-<p class="p1"><span class="s1">}</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">.day-row {</span></p>
-<p class="p1"><span class="s1">    display: flex;</span></p>
-<p class="p1"><span class="s1">    justify-content: space-between;</span></p>
-<p class="p1"><span class="s1">    align-items: center;</span></p>
-<p class="p1"><span class="s1">    padding: 8px 0;</span></p>
-<p class="p1"><span class="s1">    border-bottom: 1px solid #eee;</span></p>
-<p class="p1"><span class="s1">}</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">.day-row:last-child {</span></p>
-<p class="p1"><span class="s1">    border-bottom: none;</span></p>
-<p class="p1"><span class="s1">}</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">.toggle {</span></p>
-<p class="p1"><span class="s1">    padding: 6px 12px;</span></p>
-<p class="p1"><span class="s1">}</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">.drank {</span></p>
-<p class="p1"><span class="s1">    background: #cc3333;</span></p>
-<p class="p1"><span class="s1">    color: white;</span></p>
-<p class="p1"><span class="s1">}</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">.dry {</span></p>
-<p class="p1"><span class="s1">    background: #2e7d32;</span></p>
-<p class="p1"><span class="s1">    color: white;</span></p>
-<p class="p1"><span class="s1">}</span></p>
-<p class="p1"><span class="s1">&lt;/style&gt;</span></p>
-<p class="p1"><span class="s1">&lt;/head&gt;</span></p>
-<p class="p1"><span class="s1">&lt;body&gt;</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">&lt;div class="card"&gt;</span></p>
-<p class="p1"><span class="s1">    &lt;div class="balance" id="balance"&gt;0&lt;/div&gt;</span></p>
-<p class="p1"><span class="s1">    &lt;div class="subtitle"&gt;Saldo&lt;/div&gt;</span></p>
-<p class="p1"><span class="s1">&lt;/div&gt;</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">&lt;div class="card"&gt;</span></p>
-<p class="p1"><span class="s1">    &lt;button id="todayButton" class="today-btn"&gt;</span></p>
-<p class="p1"><span class="s1">        Tänään join</span></p>
-<p class="p1"><span class="s1">    &lt;/button&gt;</span></p>
-<p class="p1"><span class="s1">&lt;/div&gt;</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">&lt;div class="card"&gt;</span></p>
-<p class="p1"><span class="s1">    &lt;h2&gt;Historia&lt;/h2&gt;</span></p>
-<p class="p1"><span class="s1">    &lt;div id="history"&gt;&lt;/div&gt;</span></p>
-<p class="p1"><span class="s1">&lt;/div&gt;</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">&lt;script&gt;</span></p>
-<p class="p1"><span class="s1">const START_DATE = "2026-11-01";</span></p>
-<p class="p1"><span class="s1">const STORAGE_KEY = "alcohol-balance-days";</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">let drinkingDays =</span></p>
-<p class="p1"><span class="s1">    JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">function save() {</span></p>
-<p class="p1"><span class="s1">    localStorage.setItem(</span></p>
-<p class="p1"><span class="s1">        STORAGE_KEY,</span></p>
-<p class="p1"><span class="s1">        JSON.stringify(drinkingDays)</span></p>
-<p class="p1"><span class="s1">    );</span></p>
-<p class="p1"><span class="s1">}</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">function dateString(date) {</span></p>
-<p class="p1"><span class="s1">    return date.toISOString().slice(0,10);</span></p>
-<p class="p1"><span class="s1">}</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">function datesBetween(start, end) {</span></p>
-<p class="p1"><span class="s1">    const result = [];</span></p>
-<p class="p1"><span class="s1">    const d = new Date(start);</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">    while (d &lt;= end) {</span></p>
-<p class="p1"><span class="s1">        result.push(new Date(d));</span></p>
-<p class="p1"><span class="s1">        d.setDate(d.getDate() + 1);</span></p>
-<p class="p1"><span class="s1">    }</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">    return result;</span></p>
-<p class="p1"><span class="s1">}</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">function balance() {</span></p>
-<p class="p1"><span class="s1">    const start = new Date(START_DATE);</span></p>
-<p class="p1"><span class="s1">    const today = new Date();</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">    let total = 0;</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">    for (const d of datesBetween(start, today)) {</span></p>
-<p class="p1"><span class="s1">        const key = dateString(d);</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">        if (drinkingDays[key]) {</span></p>
-<p class="p1"><span class="s1">            total -= 1;</span></p>
-<p class="p1"><span class="s1">        } else {</span></p>
-<p class="p1"><span class="s1">            total += 0.5;</span></p>
-<p class="p1"><span class="s1">        }</span></p>
-<p class="p1"><span class="s1">    }</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">    return total;</span></p>
-<p class="p1"><span class="s1">}</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">function updateTodayButton() {</span></p>
-<p class="p1"><span class="s1">    const today = dateString(new Date());</span></p>
-<p class="p1"><span class="s1">    const btn = document.getElementById("todayButton");</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">    if (drinkingDays[today]) {</span></p>
-<p class="p1"><span class="s1">        btn.textContent = "Tänään join ✓";</span></p>
-<p class="p1"><span class="s1">        btn.classList.add("active");</span></p>
-<p class="p1"><span class="s1">    } else {</span></p>
-<p class="p1"><span class="s1">        btn.textContent = "Tänään join";</span></p>
-<p class="p1"><span class="s1">        btn.classList.remove("active");</span></p>
-<p class="p1"><span class="s1">    }</span></p>
-<p class="p1"><span class="s1">}</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">function render() {</span></p>
-<p class="p1"><span class="s1">    document.getElementById("balance").textContent =</span></p>
-<p class="p1"><span class="s1">        balance().toFixed(1);</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">    updateTodayButton();</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">    const history = document.getElementById("history");</span></p>
-<p class="p1"><span class="s1">    history.innerHTML = "";</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">    const start = new Date(START_DATE);</span></p>
-<p class="p1"><span class="s1">    const today = new Date();</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">    const days = datesBetween(start, today).reverse();</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">    for (const d of days) {</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">        const key = dateString(d);</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">        const row = document.createElement("div");</span></p>
-<p class="p1"><span class="s1">        row.className = "day-row";</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">        const label = document.createElement("div");</span></p>
-<p class="p1"><span class="s1">        label.textContent = key;</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">        const btn = document.createElement("button");</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">        if (drinkingDays[key]) {</span></p>
-<p class="p1"><span class="s1">            btn.textContent = "Juotu";</span></p>
-<p class="p1"><span class="s1">            btn.className = "toggle drank";</span></p>
-<p class="p1"><span class="s1">        } else {</span></p>
-<p class="p1"><span class="s1">            btn.textContent = "Raitis";</span></p>
-<p class="p1"><span class="s1">            btn.className = "toggle dry";</span></p>
-<p class="p1"><span class="s1">        }</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">        btn.onclick = () =&gt; {</span></p>
-<p class="p1"><span class="s1">            drinkingDays[key] = !drinkingDays[key];</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">            if (!drinkingDays[key]) {</span></p>
-<p class="p1"><span class="s1">                delete drinkingDays[key];</span></p>
-<p class="p1"><span class="s1">            }</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">            save();</span></p>
-<p class="p1"><span class="s1">            render();</span></p>
-<p class="p1"><span class="s1">        };</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">        row.appendChild(label);</span></p>
-<p class="p1"><span class="s1">        row.appendChild(btn);</span></p>
-<p class="p1"><span class="s1">        history.appendChild(row);</span></p>
-<p class="p1"><span class="s1">    }</span></p>
-<p class="p1"><span class="s1">}</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">document.getElementById("todayButton").onclick = () =&gt; {</span></p>
-<p class="p1"><span class="s1">    const today = dateString(new Date());</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">    drinkingDays[today] = !drinkingDays[today];</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">    if (!drinkingDays[today]) {</span></p>
-<p class="p1"><span class="s1">        delete drinkingDays[today];</span></p>
-<p class="p1"><span class="s1">    }</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">    save();</span></p>
-<p class="p1"><span class="s1">    render();</span></p>
-<p class="p1"><span class="s1">};</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">render();</span></p>
-<p class="p1"><span class="s1">&lt;/script&gt;</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1">&lt;/body&gt;</span></p>
-<p class="p1"><span class="s1">&lt;/html&gt;</span></p>
+
+<div class="card">
+    <div class="balance" id="balance">0</div>
+    <div class="subtitle">Alcohol days available</div>
+</div>
+
+<div class="card">
+    <button id="todayButton" class="today-btn">
+        I drank today
+    </button>
+</div>
+
+<div class="card">
+    <h2>History</h2>
+    <div id="history"></div>
+</div>
+
+<script>
+const START_DATE = "2026-11-01";
+const STORAGE_KEY = "alcohol-balance-days";
+
+let drinkingDays =
+    JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+
+function save() {
+    localStorage.setItem(
+        STORAGE_KEY,
+        JSON.stringify(drinkingDays)
+    );
+}
+
+function dateString(date) {
+    return date.toISOString().slice(0,10);
+}
+
+function datesBetween(start, end) {
+    const result = [];
+    const d = new Date(start);
+
+    while (d <= end) {
+        result.push(new Date(d));
+        d.setDate(d.getDate() + 1);
+    }
+
+    return result;
+}
+
+function balance() {
+    const start = new Date(START_DATE);
+    const today = new Date();
+
+    let total = 0;
+
+    for (const d of datesBetween(start, today)) {
+        const key = dateString(d);
+
+        if (drinkingDays[key]) {
+            total -= 1;
+        } else {
+            total += 0.5;
+        }
+    }
+
+    return total;
+}
+
+function updateTodayButton() {
+    const today = dateString(new Date());
+    const btn = document.getElementById("todayButton");
+
+    if (drinkingDays[today]) {
+        btn.textContent = "Drank today ✓ (tap to undo)";
+        btn.classList.add("active");
+    } else {
+        btn.textContent = "I drank today";
+        btn.classList.remove("active");
+    }
+}
+
+function render() {
+    document.getElementById("balance").textContent =
+        balance().toFixed(1);
+
+    updateTodayButton();
+
+    const history = document.getElementById("history");
+    history.innerHTML = "";
+
+    const start = new Date(START_DATE);
+    const today = new Date();
+
+    const days = datesBetween(start, today).reverse();
+
+    for (const d of days) {
+
+        const key = dateString(d);
+
+        const row = document.createElement("div");
+        row.className = "day-row";
+
+        const label = document.createElement("div");
+        label.textContent = key;
+
+        const btn = document.createElement("button");
+
+        if (drinkingDays[key]) {
+            btn.textContent = "Drank";
+            btn.className = "toggle drank";
+        } else {
+            btn.textContent = "Dry";
+            btn.className = "toggle dry";
+        }
+
+        btn.onclick = () => {
+            drinkingDays[key] = !drinkingDays[key];
+
+            if (!drinkingDays[key]) {
+                delete drinkingDays[key];
+            }
+
+            save();
+            render();
+        };
+
+        row.appendChild(label);
+        row.appendChild(btn);
+        history.appendChild(row);
+    }
+}
+
+document.getElementById("todayButton").onclick = () => {
+    const today = dateString(new Date());
+
+    drinkingDays[today] = !drinkingDays[today];
+
+    if (!drinkingDays[today]) {
+        delete drinkingDays[today];
+    }
+
+    save();
+    render();
+};
+
+render();
+</script>
+
 </body>
 </html>
