@@ -77,6 +77,65 @@ button {
     background: #2e7d32;
     color: white;
 }
+.calendar-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.calendar-nav button {
+    background: #eee;
+    padding: 8px 14px;
+}
+
+.calendar-nav h3 {
+    margin: 0;
+    font-size: 1.1rem;
+}
+
+.calendar {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 6px;
+    text-align: center;
+}
+
+.weekday {
+    font-size: 0.8rem;
+    color: #777;
+    padding: 8px 0;
+}
+
+.calendar-day {
+    aspect-ratio: 1;
+    width: 100%;
+    padding: 0;
+    border-radius: 50%;
+    font-size: 0.9rem;
+    font-weight: bold;
+}
+
+.calendar-day.dry {
+    background: #2e7d32;
+    color: white;
+}
+
+.calendar-day.drank {
+    background: #cc3333;
+    color: white;
+}
+
+.calendar-day.today {
+    outline: 3px solid #333;
+    outline-offset: 2px;
+}
+
+.calendar-day:disabled {
+    background: #eee;
+    color: #aaa;
+    cursor: default;
+}
 </style>
 </head>
 <body>
@@ -93,8 +152,13 @@ button {
 </div>
 
 <div class="card">
-    <h2>History</h2>
-    <div id="history"></div>
+    <div class="calendar-nav">
+        <button id="prevMonth">‹</button>
+        <h3 id="monthTitle"></h3>
+        <button id="nextMonth">›</button>
+    </div>
+
+    <div id="history" class="calendar"></div>
 </div>
     
 <div class="card">
@@ -179,6 +243,82 @@ function updateTodayButton() {
     }
 }
 
+let calendarMonth = new Date();
+calendarMonth.setDate(1);
+
+function changeMonth(offset) {
+    calendarMonth.setMonth(calendarMonth.getMonth() + offset);
+    render();
+}
+
+document.getElementById("prevMonth").onclick = () => changeMonth(-1);
+document.getElementById("nextMonth").onclick = () => changeMonth(1);
+
+function renderCalendar() {
+    const history = document.getElementById("history");
+    history.innerHTML = "";
+
+    const year = calendarMonth.getFullYear();
+    const month = calendarMonth.getMonth();
+
+    document.getElementById("monthTitle").textContent =
+        calendarMonth.toLocaleDateString("en-GB", {
+            month: "long",
+            year: "numeric"
+        });
+
+    const weekdays = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+
+    for (const day of weekdays) {
+        const label = document.createElement("div");
+        label.className = "weekday";
+        label.textContent = day;
+        history.appendChild(label);
+    }
+
+    const firstDay = new Date(year, month, 1);
+    const offset = (firstDay.getDay() + 6) % 7;
+
+    for (let i = 0; i < offset; i++) {
+        history.appendChild(document.createElement("div"));
+    }
+
+    const daysInMonth = new Date(year, month + 1, 0).getDate();
+    const today = dateString(new Date());
+
+    for (let day = 1; day <= daysInMonth; day++) {
+        const date = new Date(year, month, day);
+        const key = dateString(date);
+
+        const btn = document.createElement("button");
+        btn.className = "calendar-day";
+        btn.textContent = day;
+
+        if (key < START_DATE || key > today) {
+            btn.disabled = true;
+        } else {
+            btn.classList.add(drinkingDays[key] ? "drank" : "dry");
+
+            if (key === today) {
+                btn.classList.add("today");
+            }
+
+            btn.onclick = () => {
+                if (drinkingDays[key]) {
+                    delete drinkingDays[key];
+                } else {
+                    drinkingDays[key] = true;
+                }
+
+                save();
+                render();
+            };
+        }
+
+        history.appendChild(btn);
+    }
+}
+    
 function render() {
 
     const b = balance();
